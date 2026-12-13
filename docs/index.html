@@ -4,41 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HandLoop · Refining 3D Hand Motion with a Trajectory World Model</title>
-  <meta name="description" content="HandLoop refines 3D hand pose from egocentric video using a trajectory world model and state-guided visual feedback.">
-  <meta name="theme-color" content="#fafbf9">
+  <meta name="description" content="HandLoop uses motion history and image evidence to refine 3D hand motion from RGB video. Explore the method, training code and reconstructions.">
+  <meta name="theme-color" content="#f6f8f5">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><nav aria-label="Project navigation">
-    <a class="wordmark" href="./">HandLoop</a>
-    <a class="repo" href="https://github.com/Junzhou-Chen/HandLoop">GitHub <span aria-hidden="true">↗</span></a>
-  </nav></header>
+  <header class="masthead">
+    <nav class="wrap" aria-label="Project navigation">
+      <a class="wordmark" href="#overview">HandLoop</a>
+      <div class="navlinks">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="https://github.com/Junzhou-Chen/HandLoop">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
   <main>
-    <section class="intro" aria-labelledby="title">
-      <h1 id="title"><span>HandLoop</span>Refining 3D Hand Motion<br class="wide"> with a Trajectory World Model</h1>
-      <p>When fingers disappear behind an object, the image leaves their pose ambiguous. HandLoop combines motion history with repeated queries of the image to refine the current 3D hand pose.</p>
-      <div class="links">
-        <a class="primary" href="https://github.com/Junzhou-Chen/HandLoop/blob/main/TRAINING.md">Training code <span aria-hidden="true">↗</span></a>
-        <a class="secondary" href="https://github.com/Junzhou-Chen/HandLoop/releases">Model weights <small>Coming soon</small></a>
+    <section class="hero" id="overview" aria-labelledby="title">
+      <div class="hero-grid wrap">
+        <div class="intro">
+          <h1 id="title"><span class="project-name">HandLoop</span>Refining 3D Hand Motion with a Trajectory World Model</h1>
+          <p>When a tray hides the fingertips, several hand poses can fit the same image. HandLoop uses the preceding motion to refine the current pose, then looks again at the image around the updated joints.</p>
+          <div class="resources">
+            <a class="code" href="https://github.com/Junzhou-Chen/HandLoop">View code <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Junzhou-Chen/HandLoop/releases">Weights <small>(coming soon)</small></a>
+          </div>
+        </div>
+        <figure class="teaser" id="tray">
+          <a class="figure-link" href="assets/tray-refinement.webp" aria-label="Enlarge the HandLoop teaser"><img src="assets/tray-refinement.webp" width="1800" height="1087" fetchpriority="high" alt="Top, the tray obscures the fingers and leaves wrist depth ambiguous. Bottom, motion history guides restoration and the next image query."></a>
+        </figure>
       </div>
     </section>
-    <figure id="comparisons">
-      <a class="image" href="assets/reconstruction-comparison.webp" aria-label="Enlarge: Reconstruction under occlusion"><img src="assets/reconstruction-comparison.webp" width="1800" height="838" fetchpriority="high" alt="Three hand–object interactions are shown across columns for RGB input, ground truth, HaWoR, HaMeR, WiLoR, HandFlow and HandLoop."></a>
-      <figcaption><strong>Reconstruction under occlusion.</strong> Each row shows one interaction. Compare the blue predicted meshes with the orange ground-truth contours at the fingers and wrist. The green meshes show the reference poses.</figcaption>
-    </figure>
-    <figure id="tray">
-      <a class="image" href="assets/tray-refinement.webp" aria-label="Enlarge: When the tray hides the fingers"><img src="assets/tray-refinement.webp" width="1800" height="1087" loading="lazy" alt="The same tray image appears in a visual-only pathway above and the HandLoop refinement loop below."></a>
-      <figcaption><strong>When the tray hides the fingers.</strong> The paper illustrates the depth ambiguity with a hand beneath a tray. In the lower panel, the restored pose guides the next read of the image.</figcaption>
-    </figure>
-    <figure id="method">
-      <a class="image" href="assets/handloop-method.webp" aria-label="Enlarge: Learning the refinement loop"><img src="assets/handloop-method.webp" width="1800" height="810" loading="lazy" alt="Trajectory pretraining above, visual feedback and iterative hand-state restoration below."></a>
-      <figcaption><strong>Learning the refinement loop.</strong> First, the trajectory model learns to restore corrupted hand states and predict future motion. During joint adaptation, projected joints guide the visual queries used to refine each frame.</figcaption>
-    </figure>
-    <figure id="motion">
-      <a class="image" href="assets/hot3d-trajectories.webp" aria-label="Enlarge: Following the wrist and fingertip"><img src="assets/hot3d-trajectories.webp" width="1800" height="1012" loading="lazy" alt="Two 3D plots compare wrist and index-fingertip paths on a HOT3D sequence."></a>
-      <figcaption><strong>Following the wrist and fingertip.</strong> The red curve traces HandLoop’s reconstruction and the dashed black curve traces ground truth. Looking at both the wrist and the index fingertip shows how the reconstruction follows the hand through changes of direction.</figcaption>
-    </figure>
+
+    <section class="wrap section" id="method" aria-labelledby="method-label">
+      <h2 id="method-label">Method</h2>
+      <figure class="method-figure">
+        <a class="figure-link" href="assets/handloop-method.webp" aria-label="Enlarge the method diagram"><img src="assets/handloop-method.webp" width="1800" height="810" loading="lazy" alt="Stage I trains the trajectory world model on motion alone. Stage II couples it to a visual frontend with a feedback loop."></a>
+      </figure>
+      <div class="stages">
+        <div><h3>Learn from hand trajectories</h3><p>The trajectory world model learns to restore a corrupted hand state from motion history and to predict several possible futures. Pretraining uses numerical hand trajectories alone.</p></div>
+        <div><h3>Refine with visual feedback</h3><p>Starting from HaWoR’s estimate, HandLoop queries image features around the projected joints and restores the updated candidate. Two rounds produce the state carried into the next frame.</p></div>
+      </div>
+      <aside class="training" aria-label="Training resources">
+        <a href="https://github.com/Junzhou-Chen/HandLoop/blob/main/TRAINING.md">Training guide <span aria-hidden="true">↗</span></a>
+        <span>Environment, input formats, and commands for both stages.</span>
+      </aside>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-label">
+      <div class="wrap section">
+        <h2 id="results-label">Qualitative results</h2>
+        <figure id="comparisons">
+          <h3>Hand–object interactions</h3>
+          <a class="figure-link" href="assets/reconstruction-comparison.webp" aria-label="Enlarge the reconstruction comparison"><img src="assets/reconstruction-comparison.webp" width="1800" height="838" loading="lazy" alt="RGB, ground truth, HaWoR, HaMeR, WiLoR, HandFlow and HandLoop shown for three hand–object interactions."></a>
+          <figcaption>Read each row from the input image on the left to HandLoop on the right. Blue meshes show predictions. The green mesh and orange contours show the same ground-truth pose.</figcaption>
+        </figure>
+        <figure class="motion" id="motion">
+          <figcaption><h3>Wrist and fingertip motion</h3><p>The same HOT3D sequence is shown for the wrist and the tip of the index finger. Follow the red HandLoop trajectory through each change of direction against the dashed black ground-truth path.</p></figcaption>
+          <a class="figure-link" href="assets/hot3d-trajectories.webp" aria-label="Enlarge the HOT3D trajectories"><img src="assets/hot3d-trajectories.webp" width="1800" height="1012" loading="lazy" alt="Two 3D plots compare reconstructed wrist and index-fingertip paths with ground truth."></a>
+        </figure>
+      </div>
+    </section>
   </main>
-  <footer><span>HandLoop</span><a href="https://github.com/Junzhou-Chen/HandLoop/blob/main/LICENSE">MIT-licensed code</a></footer>
+  <footer class="wrap"><span>HandLoop</span><a href="https://github.com/Junzhou-Chen/HandLoop/blob/main/LICENSE">MIT-licensed code</a></footer>
 </body>
 </html>
