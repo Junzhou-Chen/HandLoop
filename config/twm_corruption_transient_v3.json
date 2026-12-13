@@ -1,0 +1,171 @@
+{
+  "profile": "transient_motion_restoration_v3",
+  "status": "active",
+  "architecture_independent": true,
+  "target_policy": "All current and future targets remain uncorrupted source reference trajectories",
+  "amplitude_convention": "event peak actual norm/angle within severity band; ramp instantaneous amplitude can be below peak lower bound; other groups/frames clean or <=1mm/degree; no additive full errors",
+  "levels": {
+    "clean": {
+      "translation_norm_mm": [
+        0,
+        0
+      ],
+      "root_angle_deg": [
+        0,
+        0
+      ],
+      "finger_angle_deg": [
+        0,
+        0
+      ]
+    },
+    "near": {
+      "translation_norm_mm": [
+        0,
+        1
+      ],
+      "root_angle_deg": [
+        0,
+        1
+      ],
+      "finger_angle_deg": [
+        0,
+        1
+      ]
+    },
+    "light": {
+      "translation_norm_mm": [
+        1,
+        6
+      ],
+      "root_angle_deg": [
+        0,
+        4
+      ],
+      "finger_angle_deg": [
+        0,
+        3
+      ]
+    },
+    "medium": {
+      "translation_norm_mm": [
+        6,
+        15
+      ],
+      "root_angle_deg": [
+        3,
+        10
+      ],
+      "finger_angle_deg": [
+        2,
+        8
+      ]
+    },
+    "strong": {
+      "translation_norm_mm": [
+        20,
+        50
+      ],
+      "root_angle_deg": [
+        10,
+        35
+      ],
+      "finger_angle_deg": [
+        8,
+        25
+      ]
+    }
+  },
+  "amplitude_sampling": "Peak norm/angle uniform within light/medium or rare strong range; direction shared within plateau/ramp/scattered, per-frame independent for jitter",
+  "window_cases": [
+    {
+      "name": "clean_motion",
+      "probability": 0.2
+    },
+    {
+      "name": "current_reanchors_history",
+      "probability": 0.2
+    },
+    {
+      "name": "ordinary_restoration",
+      "probability": 0.35
+    },
+    {
+      "name": "partial_missing",
+      "probability": 0.2
+    },
+    {
+      "name": "rare_local_failure",
+      "probability": 0.05
+    }
+  ],
+  "temporal_noise": {
+    "process": "window-local jitter, fixed-vector plateau, ramp or scattered events; one to four frames; current covers onset/continuation and reanchor covers recovery",
+    "limitations": "events are redrawn across independently sampled overlapping windows, not recording-persistent or learned rollout errors"
+  },
+  "quality": {
+    "default": "unknown_for_available_state_groups",
+    "unknown_value": -1,
+    "availability_is_separate": true,
+    "oracle_quality": "optional separately labeled ablation only; not the default condition"
+  },
+  "source_sampling": "finite full traversal of original four-source train windows; no new images required",
+  "evaluation": {
+    "fixed_cases": [
+      "clean",
+      "reanchor",
+      "noisy",
+      "missing",
+      "strong",
+      "single",
+      "burst3",
+      "burst4",
+      "position_burst4",
+      "scattered3",
+      "ramp4",
+      "history_only"
+    ],
+    "retain_legacy_stress_profile": true,
+    "paired_corruption_seed": "noisy/history_only use matching draws; fixed duration modes can change RNG schedule",
+    "metrics": [
+      "input_hold_output_wrist_mm_root_deg_finger_deg",
+      "median_and_p95_by_source",
+      "wrist_degradation_over_1mm",
+      "input_severity_bins",
+      "current_removal_effect",
+      "forecast_per_horizon_with_valid_counts"
+    ]
+  },
+  "limitations": [
+    "Mixture, durations, amplitudes and feature scale are engineering hypotheses, not fitted to HaWoR",
+    "No future observations or oracle event/quality labels fed to model",
+    "References remain fitted MANO; not independent physical ground truth",
+    "Window-local error process is not a closed-loop deployment distribution"
+  ],
+  "execution_policy": "Explicitly selected by a fresh training run; old checkpoints/runs remain preserved",
+  "version": 3,
+  "events": {
+    "pattern_probabilities": [
+      0.3,
+      0.45,
+      0.15,
+      0.1
+    ],
+    "duration_probabilities": [
+      0.15,
+      0.15,
+      0.35,
+      0.35
+    ],
+    "spatial_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "jitter_frame_probability": 0.3,
+    "medium_probability": 0.4,
+    "near_background_probability": 0.5
+  },
+  "window_cases_description": "Reanchor event ends 1..4 frames before current; other nonclean cases include current in error/missing event. All clean case is exact."
+}

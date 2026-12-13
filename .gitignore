@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.DS_Store
+.env*
+assets/
+!docs/assets/
+inputs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npy
+*.npz

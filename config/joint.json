@@ -1,0 +1,73 @@
+{
+  "seed": 20261022,
+  "world_size": 2,
+  "steps": 10500,
+  "per_gpu_rgb_batch_size": 8,
+  "per_gpu_motion_batch_size": 32,
+  "clip_length": 32,
+  "adapter_learning_rate": 0.0001,
+  "twm_learning_rate": 1e-05,
+  "hawor_learning_rate": 1e-06,
+  "weight_decay": 0.01,
+  "warmup_steps": 20,
+  "grad_clip": 1.0,
+  "motion_replay_every": 4,
+  "gradient_checkpointing": true,
+  "eval_every": 250,
+  "eval_batches": 256,
+  "save_every": 50,
+  "initial_checkpoint_step": 4,
+  "log_every": 5,
+  "num_workers": 0,
+  "cpu_threads": 2,
+  "visual_geometry_supervision": {
+    "nll_weight": 0.0001,
+    "raw_wrist_weight": 1.0,
+    "final_joint_weight": 1.0,
+    "raw_wrist_scale_m": 0.05,
+    "final_joint_scale_m": 0.05,
+    "final_local_joint_weight": 0.4,
+    "final_local_joint_scale_m": 0.05
+  },
+  "adapter": {
+    "image_feature_dim": 1280,
+    "patch_grid_height": 16,
+    "patch_grid_width": 12,
+    "d_model": 256,
+    "nhead": 4,
+    "num_layers": 2,
+    "dim_feedforward": 512,
+    "dropout": 0.0,
+    "history_length": 30,
+    "max_gap_seconds": 0.25,
+    "default_dt": 0.03333333333333333,
+    "translation_delta_scale": 0.1,
+    "rotation_delta_scale": 0.5,
+    "detach_history": true,
+    "condition_on_beta": true,
+    "refinement_steps": 2,
+    "candidate_guided_queries": true,
+    "local_patch_sigma": 0.25
+  },
+  "tracking": {
+    "enabled": false,
+    "mode": "disabled",
+    "require_online": false
+  },
+  "required_visual_datasets": [
+    "dexycb",
+    "hot3d",
+    "arctic",
+    "ho3d"
+  ],
+  "hawor_freeze_steps": 500,
+  "learning_rate_end": {
+    "hawor": 1e-07,
+    "twm": 1e-07,
+    "adapter": 1e-06
+  },
+  "validation_windows_per_source": 64,
+  "validation_batch_size": 8,
+  "motion_eval_samples_per_source": 64,
+  "validation_precision": "float32"
+}

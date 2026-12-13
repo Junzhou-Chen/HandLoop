@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HandLoop · Refining 3D Hand Motion with a Trajectory World Model</title>
+  <meta name="description" content="HandLoop refines 3D hand pose from egocentric video using a trajectory world model and state-guided visual feedback.">
+  <meta name="theme-color" content="#fafbf9">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><nav aria-label="Project navigation">
+    <a class="wordmark" href="./">HandLoop</a>
+    <a class="repo" href="https://github.com/Junzhou-Chen/HandLoop">GitHub <span aria-hidden="true">↗</span></a>
+  </nav></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title"><span>HandLoop</span>Refining 3D Hand Motion<br class="wide"> with a Trajectory World Model</h1>
+      <p>When fingers disappear behind an object, the image leaves their pose ambiguous. HandLoop combines motion history with repeated queries of the image to refine the current 3D hand pose.</p>
+      <div class="links">
+        <a class="primary" href="https://github.com/Junzhou-Chen/HandLoop/blob/main/TRAINING.md">Training code <span aria-hidden="true">↗</span></a>
+        <a class="secondary" href="https://github.com/Junzhou-Chen/HandLoop/releases">Model weights <small>Coming soon</small></a>
+      </div>
+    </section>
+    <figure>
+      <a class="image" href="assets/handloop-framework.png" aria-label="Open the full-resolution HandLoop framework figure"><img src="assets/handloop-framework.png" width="1942" height="809" alt="HaWoR estimates an initial hand state. Projected joints guide image queries, and the trajectory model restores the pose. After two rounds the refined state enters motion history."></a>
+      <figcaption><strong>How HandLoop refines a frame.</strong> The trajectory model learns from numerical hand motion. During reconstruction, each updated pose guides the next visual query. The final pose becomes part of the history for the next frame.</figcaption>
+    </figure>
+  </main>
+  <footer><span>HandLoop</span><a href="https://github.com/Junzhou-Chen/HandLoop/blob/main/LICENSE">MIT-licensed code</a></footer>
+</body>
+</html>

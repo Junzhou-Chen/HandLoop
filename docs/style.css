@@ -1,0 +1,30 @@
+:root { color-scheme: light; --ink: #172c37; --soft: #455965; --line: #d8e0df; --teal: #166960; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #fafbf9; font: 16px/1.55 "Helvetica Neue", Arial, sans-serif; }
+header, main, footer { width: min(1120px, 89%); margin: auto; }
+nav, footer { display: flex; align-items: center; justify-content: space-between; }
+nav { padding: 20px 0; border-bottom: 1px solid var(--line); }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 3px solid #108278; outline-offset: 4px; }
+.wordmark { font: bold 24px/1.1 Georgia, serif; letter-spacing: -.06em; text-decoration: none; }
+.repo, footer { color: var(--soft); font-size: 14px; }
+.repo { text-decoration: none; }
+.repo:hover, footer a:hover { color: var(--teal); text-decoration: underline; }
+.intro { padding: clamp(34px,5vw,68px) 0 36px; }
+h1 { margin: 0; font: 400 clamp(27px,3.15vw,45px)/1.1 Georgia, serif; letter-spacing: -.035em; }
+h1 span { display: block; color: var(--teal); font-size: clamp(56px,8.5vw,112px); letter-spacing: -.073em; line-height: 1.02; margin-bottom: 14px; }
+.intro p { margin: 18px 0 21px; color: var(--soft); max-width: 66ch; }
+.links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.links a { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; border-radius: 7px; padding: 9px 15px; text-decoration: none; font-size: 14px; font-weight: 600; }
+.primary { background: var(--ink); color: white; }
+.primary:hover { background: var(--teal); }
+.secondary { border: 1px solid var(--line); }
+.secondary:hover { border-color: var(--teal); }
+small { font-size: 12px; color: var(--soft); font-weight: 400; }
+figure { margin: 0 0 42px; }
+.image { display: block; background: white; border: 1px solid var(--line); border-radius: 10px; padding: clamp(6px,1.5vw,20px); cursor: zoom-in; }
+.image img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--soft); max-width: 85ch; margin: 14px 0 0; font-size: 14px; }
+figcaption strong { color: var(--ink); }
+footer { padding: 20px 0 35px; border-top: 1px solid var(--line); }
+@media (max-width: 600px) { .wide { display: none; } header, main, footer { width: 91%; } .links a { padding-inline: 11px; } }
